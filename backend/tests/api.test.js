@@ -1,0 +1,2 @@
+import { describe, expect, it } from 'vitest'; import request from 'supertest'; import { app } from '../src/app.js';
+describe('API contracts', () => { it('reports health', async () => { const res = await request(app).get('/api/health'); expect(res.status).toBe(200); expect(res.body.data.status).toBe('ok'); }); it('rejects invalid blueprint payloads', async () => { const res = await request(app).post('/api/blueprints/generate').send({}); expect(res.status).toBe(422); expect(res.body.error.code).toBe('VALIDATION_ERROR'); }); });

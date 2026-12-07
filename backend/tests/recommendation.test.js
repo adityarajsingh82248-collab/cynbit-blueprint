@@ -1,0 +1,4 @@
+import { describe, expect, it } from 'vitest'; import { createBlueprint } from '../src/services/blueprint.service.js';
+const input = { industry: 'healthcare', organizationSize: '11-50', businessType: 'b2b', digitalPresence: 'website', infrastructure: 'mixed', objectives: ['ai', 'automation', 'cloud'], requirements: { manualWorkflows: 'Yes', integrations: '3+' }, budget: 'not-decided', timeline: 'under-1-month', urgency: 'high', projectStage: 'planning', technicalResources: 'limited' };
+describe('blueprint engine', () => { it('is deterministic and ranks AI automation for AI workflow scope', () => { const first = createBlueprint(input); expect(createBlueprint(input)).toEqual(first); expect(first.recommendations.services[0].key).toBe('ai-automation'); expect(first.complexity.level).toBe('High'); }); });
+

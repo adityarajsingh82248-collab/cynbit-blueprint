@@ -1,0 +1,3 @@
+import jwt from 'jsonwebtoken'; import { Admin } from '../models/Admin.js';
+export async function login(req, res, next) { try { const admin = await Admin.findOne({ email: req.body.email.toLowerCase() }); if (!admin || !(await admin.verifyPassword(req.body.password))) return res.status(401).json({ success: false, error: { code: 'INVALID_CREDENTIALS', message: 'Invalid email or password.' } }); const token = jwt.sign({ sub: admin.id, email: admin.email, role: 'admin' }, process.env.JWT_SECRET, { expiresIn: '8h' }); res.json({ success: true, data: { token } }); } catch (error) { next(error); } }
+
