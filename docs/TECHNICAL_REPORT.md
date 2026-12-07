@@ -71,11 +71,11 @@ All endpoints use `{ success, data }` or `{ success, error }` envelopes. Zod rej
 
 ## 13. Implementation methodology
 
-The work proceeded from public-site evidence → catalogue/rules → secured backend contracts → responsive wizard → documentation/deployment scaffolding. The interface intentionally uses a dark navy architectural style with cool blue accents, compact mono labels, structured borders and minimal movement, echoing the public site’s visible visual language without copying its code or assets.
+The work proceeded from public-site evidence → catalogue/rules → secured backend contracts → responsive wizard → documentation/deployment scaffolding. The interface uses a light surface, deep teal accents, rounded buttons and generous typography inspired by Cynbit's public site, without copying its implementation.
 
 ## 14. Testing methodology and actual results
 
-Automated checks are run with `npm test` (Vitest + Supertest) and `npm run build`. Tests cover health response, invalid blueprint validation, deterministic recommendations and complexity classification. Results from the final local verification are reported in the delivery handoff. Manual QA targets desktop/mobile layouts, tab-accessible native controls, loading skeletons, empty states, API errors and successful submission. MongoDB-backed persistence, duplicate conflicts, login and authorization require a configured local Atlas-compatible environment.
+On 8 December 2026, `npm test` passed 9 tests across 3 files, frontend and backend ESLint passed, and the frontend production build succeeded. Tests cover health, input validation, deterministic recommendations, complexity, conditional questions, unauthenticated admin access and a simulated concurrent-duplicate conflict. Production-only npm audits reported zero vulnerabilities after dependency updates. The live frontend and health endpoint were reachable; the deployed database connection passed a database-dependent validation check. Automated browser, mobile, accessibility, real persistence and authenticated end-to-end tests have not been completed.
 
 ## 15. Expected business impact
 
@@ -83,19 +83,19 @@ The expected qualitative benefit is a more legible first conversation: prospecti
 
 ## 16. Screenshots
 
-No screenshots are embedded in this repository because no customer-brand assets were copied and the application is intended to be run from source. Capture the home screen, dynamic requirements step, blueprint review and confirmation screen after configuring the local environment; add them under `docs/screenshots/` before a portfolio submission if desired.
+Screenshots have not yet been captured. Before submission, capture the live home screen, dynamic requirements step, blueprint and confirmation, ensuring no personal information is visible.
 
 ## 17. Deployment
 
-The API has a Render Blueprint at `render.yaml`; the SPA has a Vercel rewrite configuration. Required external actions: create MongoDB Atlas database/user/network rule; deploy the API and set `MONGODB_URI`, `JWT_SECRET`, `CLIENT_ORIGIN`, `ADMIN_EMAIL`, `ADMIN_PASSWORD`; run the controlled admin seed; deploy `frontend/` to Vercel with `VITE_API_URL` set to the API `/api` origin; update `CLIENT_ORIGIN` to the Vercel URL. Credentials/accounts are required and were not available in this workspace.
+The frontend is deployed at https://cynbit-blueprint-aftf.vercel.app/ and the API at https://cynbit-blueprint-sepia.vercel.app/ using separate Vercel projects and MongoDB Atlas. The backend uses `MONGODB_URI`, `JWT_SECRET` and `CLIENT_ORIGIN`; the frontend uses `VITE_API_URL`. Admin initialization is run separately using the controlled setup script. `render.yaml` is an alternative deployment configuration.
 
 ## 18. Known limitations
 
-The administrator dashboard includes status updates but no dedicated inquiry-detail page or audit trail. The static public catalogue should receive an editorial review when the public website changes. The prototype has no email delivery, accessibility test runner, end-to-end browser tests, integration secrets, or deployment account.
+The dashboard includes search, status filtering, details and updates, but no audit trail. The static public catalogue should receive an editorial review when the public website changes. The prototype has no email delivery, accessibility test runner or end-to-end browser tests. In-memory rate limiting is per serverless instance, and the Atlas access list currently permits connection attempts from all IPs. This is an assessment deployment, not a production security posture.
 
 ## 19. Future enhancements
 
-- Admin detail view and status editor with audit records
+- Admin audit records and shared persistent rate limiting
 - Time-expiring encrypted draft handling and consent controls
 - CMS-managed catalogue and case-study metadata
 - Playwright plus axe automated accessibility regression suite

@@ -4,6 +4,9 @@ An independent technical-assessment prototype that evolves a standard project in
 
 > This is not an official Cynbit product or production integration. It never sends inquiries to Cynbit’s systems.
 
+**Live prototype:** https://cynbit-blueprint-aftf.vercel.app/  
+**Backend health:** https://cynbit-blueprint-sepia.vercel.app/api/health
+
 ## Why this improvement
 
 On 7 December 2026, the public Cynbit contact page’s “The Blueprint” form visibly collected full name, email, optional company, optional industry, and a message. Cynbit’s public service pages describe a broad offer across AI automation, software development, cloud infrastructure, legacy migration, and technical SEO/growth. This prototype addresses the gap between a broad service menu and an unstructured first inquiry.
@@ -16,7 +19,7 @@ On 7 December 2026, the public Cynbit contact page’s “The Blueprint” form 
 - Preliminary blueprint with ranked services, technology signals, phases, complexity, dependencies and published case-study matches
 - Local progress recovery that deliberately excludes contact details
 - Server-validated inquiry submission, MongoDB persistence, SHA-256 duplicate prevention and reference IDs
-- PDF blueprint download and protected JWT administrator listing
+- PDF blueprint download and protected JWT administrator listing, search, filtering, inquiry details, and status updates
 - Express protections: Helmet, rate limiting, environment CORS, Zod validation and bcrypt setup
 
 ## Architecture
@@ -62,17 +65,21 @@ Set `MONGODB_URI`, `JWT_SECRET`, `ADMIN_EMAIL`, `ADMIN_PASSWORD`, and `CLIENT_OR
 
 ```bash
 npm test
+npm --prefix frontend run lint
+npm --prefix backend run lint
 npm run build
 ```
 
 ## Deployment
 
-`render.yaml` prepares the Node API for Render. Create a MongoDB Atlas database, configure the API environment variables, then set the deployed API’s origin as `VITE_API_URL` in a Vercel project rooted at `frontend/`. `frontend/vercel.json` supplies SPA routing. The two deployment accounts and MongoDB credentials are intentionally not included in this assessment workspace.
+The live prototype deploys the Express API and Vite frontend as separate Vercel projects rooted at `backend/` and `frontend/`. Set `MONGODB_URI`, `JWT_SECRET`, and `CLIENT_ORIGIN` on the API, and `VITE_API_URL` (including `/api`) on the frontend. `backend/app.js` establishes a shared database connection for serverless requests. Redeploy after environment changes. `render.yaml` remains an alternative Node hosting configuration. Credentials are never included in this repository.
 
 ## Limitations
 
 - Recommendation rules are transparent prototype heuristics, not professional consulting advice or an official quotation.
-- The administrator dashboard provides authenticated inquiry listing and status updates; a dedicated inquiry-detail page can be added next.
+- Automated coverage does not yet include database integration, mobile browser tests, or full accessibility audits.
+- Rate limiting uses per-process memory; it is not shared across serverless instances.
+- Atlas currently allows connections from all IP addresses for the assessment; strong credentials remain essential, and a restricted network is preferable for production.
 - No analytics, email notifications, document uploads, or production Cynbit system integration are included.
 
 See [the technical report](docs/TECHNICAL_REPORT.md) for evidence, architecture, validation and deployment steps.

@@ -14,7 +14,7 @@ serverlessApp.use(async (req, res, next) => {
   if (!process.env.MONGODB_URI) return res.status(503).json({ success: false, error: { code: 'DATABASE_UNAVAILABLE', message: 'Database is not configured.' } });
   try {
     if (mongoose.connection.readyState !== 1) {
-      connectionPromise ||= mongoose.connect(process.env.MONGODB_URI, { serverSelectionTimeoutMS: 8000 }).catch((error) => { connectionPromise = undefined; throw error; });
+      connectionPromise ||= mongoose.connect(process.env.MONGODB_URI, { serverSelectionTimeoutMS: 8000 }).finally(() => { connectionPromise = undefined; });
       await connectionPromise;
     }
     next();
