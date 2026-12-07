@@ -70,6 +70,20 @@ npm --prefix backend run lint
 npm run build
 ```
 
+## Screenshots
+
+### Home
+
+![Blueprint home page](docs/screenshots/home.png)
+
+### Guided discovery
+
+![Business context step of the discovery wizard](docs/screenshots/discovery.png)
+
+### Inquiry confirmation
+
+![Confirmation after a test inquiry](docs/screenshots/confirmation.png)
+
 ## Deployment
 
 The live prototype deploys the Express API and Vite frontend as separate Vercel projects rooted at `backend/` and `frontend/`. Set `MONGODB_URI`, `JWT_SECRET`, and `CLIENT_ORIGIN` on the API, and `VITE_API_URL` (including `/api`) on the frontend. `backend/app.js` establishes a shared database connection for serverless requests. Redeploy after environment changes. `render.yaml` remains an alternative Node hosting configuration. Credentials are never included in this repository.

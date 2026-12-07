@@ -75,7 +75,7 @@ The work proceeded from public-site evidence → catalogue/rules → secured bac
 
 ## 14. Testing methodology and actual results
 
-On 8 December 2026, `npm test` passed 9 tests across 3 files, frontend and backend ESLint passed, and the frontend production build succeeded. Tests cover health, input validation, deterministic recommendations, complexity, conditional questions, unauthenticated admin access and a simulated concurrent-duplicate conflict. Production-only npm audits reported zero vulnerabilities after dependency updates. The live frontend and health endpoint were reachable; the deployed database connection passed a database-dependent validation check. Automated browser, mobile, accessibility, real persistence and authenticated end-to-end tests have not been completed.
+On 8 December 2026, `npm test` passed 9 tests across 3 files, frontend and backend ESLint passed, and the frontend production build succeeded. Tests cover health, input validation, deterministic recommendations, complexity, conditional questions, unauthenticated admin access and a simulated concurrent-duplicate conflict. Production-only npm audits reported zero vulnerabilities after dependency updates. The live frontend and health endpoint were reachable; the deployed database connection passed a database-dependent validation check. The user reported successfully submitting a test inquiry and provided screenshots showing its confirmation and presence in the admin list. Automated browser, mobile, accessibility, real persistence and authenticated end-to-end tests have not been completed.
 
 ## 15. Expected business impact
 
@@ -83,7 +83,19 @@ The expected qualitative benefit is a more legible first conversation: prospecti
 
 ## 16. Screenshots
 
-Screenshots have not yet been captured. Before submission, capture the live home screen, dynamic requirements step, blueprint and confirmation, ensuring no personal information is visible.
+### Home
+
+![Blueprint home page](screenshots/home.png)
+
+### Guided discovery
+
+![Business context step of the discovery wizard](screenshots/discovery.png)
+
+### Inquiry confirmation
+
+![Confirmation after a test inquiry](screenshots/confirmation.png)
+
+The supplied administrator screenshot was excluded because it contained personal email addresses. A screenshot of the generated blueprint is not yet included.
 
 ## 17. Deployment
 
