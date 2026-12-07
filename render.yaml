@@ -1,6 +1,7 @@
 services:
   - type: web
     name: cynbit-blueprint-api
+    plan: free
     env: node
     rootDir: backend
     buildCommand: npm ci
