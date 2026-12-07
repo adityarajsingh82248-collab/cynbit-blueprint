@@ -72,7 +72,7 @@ npm run build
 ## Limitations
 
 - Recommendation rules are transparent prototype heuristics, not professional consulting advice or an official quotation.
-- The administrator dashboard currently offers the core authenticated list view; status-update UI can be extended from the existing API endpoint.
+- The administrator dashboard provides authenticated inquiry listing and status updates; a dedicated inquiry-detail page can be added next.
 - No analytics, email notifications, document uploads, or production Cynbit system integration are included.
 
 See [the technical report](docs/TECHNICAL_REPORT.md) for evidence, architecture, validation and deployment steps.

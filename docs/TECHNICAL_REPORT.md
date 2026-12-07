@@ -91,7 +91,7 @@ The API has a Render Blueprint at `render.yaml`; the SPA has a Vercel rewrite co
 
 ## 18. Known limitations
 
-The dashboard’s status endpoint is implemented but the status editor UI is intentionally deferred behind the core journey. The static public catalogue should receive an editorial review when the public website changes. The prototype has no email delivery, audit log, accessibility test runner, end-to-end browser tests, integration secrets, or deployment account.
+The administrator dashboard includes status updates but no dedicated inquiry-detail page or audit trail. The static public catalogue should receive an editorial review when the public website changes. The prototype has no email delivery, accessibility test runner, end-to-end browser tests, integration secrets, or deployment account.
 
 ## 19. Future enhancements
 
