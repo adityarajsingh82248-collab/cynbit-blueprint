@@ -4,5 +4,5 @@ import globals from 'globals';
 export default [
   { ignores: ['node_modules', 'coverage'] },
   js.configs.recommended,
-  { files: ['src/**/*.js', 'tests/**/*.js', 'scripts/**/*.js'], languageOptions: { ecmaVersion: 'latest', sourceType: 'module', globals: { ...globals.node, ...globals.vitest } }, rules: { 'no-unused-vars': ['error', { argsIgnorePattern: '^_' }] } }
+  { files: ['app.js', 'src/**/*.js', 'tests/**/*.js', 'scripts/**/*.js'], languageOptions: { ecmaVersion: 'latest', sourceType: 'module', globals: { ...globals.node, ...globals.vitest } }, rules: { 'no-unused-vars': ['error', { argsIgnorePattern: '^_' }] } }
 ];
